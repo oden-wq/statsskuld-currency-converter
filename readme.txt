@@ -18,6 +18,11 @@ Desktop and mobile-emulated browser smoke checks have passed. Final service-poli
 = External service =
 The plugin contacts https://statsskuld.se/currency-rates only after an administrator enables the service in Settings > Statsskuld Currency. Requests originate from your WordPress server and expose its IP address to Statsskuld. No visitor amounts are transmitted. Successful rate snapshots are cached for one hour, failed requests have a one-minute retry delay, and snapshots older than seven days are rejected. The service is operated by Statsskuld.se; no service availability guarantee is provided by this preview.
 
+Rates are supplied by Statsskuld, not fetched directly from Riksbanken. The supported foreign currency codes (EUR, USD, GBP, NOK and DKK) are also published by Riksbanken; SEK is the calculation base. This does not imply that each delivered observation originates from Riksbanken.
+
+Service privacy policy: https://statsskuld.se/artiklar/13718
+Site registration terms: https://statsskuld.se/artiklar/13716 (not dedicated API terms).
+
 The source link is optional and disabled by default.
 
 == Installation ==

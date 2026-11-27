@@ -64,3 +64,9 @@ Verified by browser input: 250 EUR → 2,797.76 SEK using the displayed snapshot
 ![Currency converter in WordPress](docs/images/wordpress-desktop.png)
 
 Demonstration film, polished distribution assets and final release review remain pending.
+
+## Rate-source scope
+
+The existing Statsskuld endpoint remains the rate supplier. The client already restricts snapshots to SEK plus EUR, USD, GBP, NOK and DKK. These five foreign codes occur in Riksbanken SWEA group 130; this currency eligibility check is not per-observation provenance certification. No direct Riksbanken request or backend modification is required. The feed must not be described as pure Riksbanken data.
+
+[Service privacy policy](https://statsskuld.se/artiklar/13718) · [Site registration terms](https://statsskuld.se/artiklar/13716) (not dedicated API terms).
