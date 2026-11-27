@@ -1,8 +1,11 @@
 <?php
 /**
  * Plugin Name: Statsskuld Currency
+ * Plugin URI: https://github.com/oden-wq/statsskuld-currency-converter
+ * Author: Statsskuld.se
+ * Author URI: https://statsskuld.se
  * Description: A customizable, dated currency converter powered by Statsskuld.
- * Version: 0.1.0
+ * Version: 1.0.0
  * Requires PHP: 8.0
  * License: GPL-2.0-or-later
  * Text Domain: statsskuld-currency
@@ -36,7 +39,7 @@ function ssc_snapshot(){
 }
 add_shortcode('statsskuld_currency',function($attributes){
  $a=shortcode_atts(['language'=>'en','from'=>'EUR','to'=>'SEK','accent'=>'#166534','theme'=>'light','radius'=>'24','amount'=>'100'],$attributes);$sv=$a['language']==='sv';$s=ssc_snapshot();$id=wp_unique_id('ssc-');
- wp_enqueue_style('ssc',plugins_url('assets/converter.css',__FILE__),[],'0.1.0');wp_enqueue_script('ssc',plugins_url('assets/converter.js',__FILE__),[],'0.1.0',true);
+ wp_enqueue_style('ssc',plugins_url('assets/converter.css',__FILE__),[],'1.0.0');wp_enqueue_script('ssc',plugins_url('assets/converter.js',__FILE__),[],'1.0.0',true);
  $accent=sanitize_hex_color($a['accent'])?:'#166534';
  $theme=in_array($a['theme'],['light','dark'],true)?$a['theme']:'light';
  $radius=max(0,min(40,(int)$a['radius']));
