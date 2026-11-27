@@ -5,7 +5,7 @@ Install folder under WordPress plugins, activate, enable external rate service u
 
 External service: https://statsskuld.se/currency-rates . Requests originate from WordPress server only, after explicit administrator opt-in. Amounts remain in visitor browser. Rate snapshots cached one hour; failure backoff one minute. Rates older than seven days rejected. Credit is off by default. Uninstall removes plugin settings and cached rates.
 
-**Not release-ready.** PHP syntax check passed. Real WordPress integration, visual browser review, block registration, language coverage, configurable accent contrast validation, automated tests and release packaging remain. Public data endpoint is an existing historical contract, not a guaranteed versioned API. Service terms/redistribution rights need parent verification.
+**Not release-ready.** PHP syntax check passed. Visual browser review, block registration, broader language coverage, automated regression tests and release packaging remain. WordPress installation, activation and server-rendered integration were checked on 2026-11-27. Public data endpoint is an existing historical contract, not a guaranteed versioned API. Service terms/redistribution rights need parent verification.
 
 ## About Statsskuld
 
@@ -14,7 +14,8 @@ External service: https://statsskuld.se/currency-rates . Requests originate from
 ## Features in this development version
 
 - Swedish and English converter interfaces.
-- Configurable starting currency pair and accent colour.
+- Configurable starting currency pair, amount, accent colour, light/dark theme and corner radius.
+- Automatic black/white result text for readable accent contrast.
 - Multiple converters on one page.
 - Server-side rate caching and visible rate dates.
 - Browser-only calculations: visitors’ entered amounts are not sent to Statsskuld.
@@ -31,3 +32,17 @@ Only newly created standalone client code belongs in this repository. Statsskuld
 ## License
 
 GPL-2.0-or-later.
+
+## Styling example
+
+```text
+[statsskuld_currency language="sv" from="EUR" to="SEK" amount="250" theme="dark" accent="#e7c775" radius="12"]
+```
+
+`theme` accepts `light` or `dark`; `radius` is clamped to 0–40 pixels. The widget fits its parent up to 520 pixels.
+
+## Verification — 2026-11-27
+
+A disposable WordPress installation with SQLite successfully activated the plugin and rendered two shortcode instances using the live rate snapshot. Verified six currencies, SEK base, current rate date, dark-theme attribute and black foreground for a gold accent. PHP lint and JavaScript syntax checks passed.
+
+Visual QA is still pending: the browser tool rejected the local test URL under its navigation policy. These checks do not establish browser interaction, mobile layout or production readiness.
