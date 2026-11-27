@@ -5,7 +5,7 @@ Install folder under WordPress plugins, activate, enable external rate service u
 
 External service: https://statsskuld.se/currency-rates . Requests originate from WordPress server only, after explicit administrator opt-in. Amounts remain in visitor browser. Rate snapshots cached one hour; failure backoff one minute. Rates older than seven days rejected. Credit is off by default. Uninstall removes plugin settings and cached rates.
 
-**Not release-ready.** PHP syntax check passed. Visual browser review, block registration, broader language coverage, automated regression tests and release packaging remain. WordPress installation, activation and server-rendered integration were checked on 2026-11-27. Public data endpoint is an existing historical contract, not a guaranteed versioned API. Service terms/redistribution rights need parent verification.
+**Not release-ready.** PHP syntax check passed. Browser smoke checks and five JavaScript regression tests passed; a preview ZIP is available. Final service-policy review and presentation assets remain. WordPress installation, activation and server-rendered integration were checked on 2026-11-27. Public data endpoint is an existing historical contract, not a guaranteed versioned API. Service terms/redistribution rights need parent verification.
 
 ## About Statsskuld
 
@@ -23,7 +23,7 @@ External service: https://statsskuld.se/currency-rates . Requests originate from
 
 ## Development status
 
-This repository is a development preview, not a stable release or a WordPress.org listing. Screenshots, a demonstration film and installation packages will follow after integration and visual review. Do not use this draft as a production-ready release.
+This repository is a development preview, not a stable release or a WordPress.org listing. Screenshots and a preview installation package are available; a demonstration film and final release review remain pending. Do not use this draft as a production-ready release.
 
 ## Source boundary
 
@@ -45,13 +45,13 @@ GPL-2.0-or-later.
 
 A disposable WordPress installation with SQLite successfully activated the plugin and rendered two shortcode instances using the live rate snapshot. Verified six currencies, SEK base, current rate date, dark-theme attribute and black foreground for a gold accent. PHP lint and JavaScript syntax checks passed.
 
-Visual QA is still pending: the browser tool rejected the local test URL under its navigation policy. These checks do not establish browser interaction, mobile layout or production readiness.
+The initial browser navigation blocker was resolved; see the follow-up browser verification below.
 
 ## Tests and packaging
 
 Run `node --test tests/converter.test.cjs` for calculation, invalid-input, missing-rate and multi-instance regression checks. All five tests passed on 2026-11-27. These are isolated JavaScript tests, not browser tests.
 
-Run `python3 scripts/package.py` to produce `dist/statsskuld-currency-0.1.0-preview.zip`. The package includes only the plugin, assets, WordPress readme and GPL license. This is a development preview pending visual QA and service-policy review before directory submission.
+Run `python3 scripts/package.py` to produce `dist/statsskuld-currency-0.1.0-preview.zip`. The package includes only the plugin, assets, WordPress readme and GPL license. This is a development preview pending final service-policy review before directory submission.
 
 ## Browser verification — 2026-11-27, follow-up
 

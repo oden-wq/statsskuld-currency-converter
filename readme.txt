@@ -2,8 +2,9 @@
 Contributors: oden-wq
 Tags: currency, converter, exchange rates
 Requires at least: 6.0
+Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: trunk
+Stable tag: 0.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +13,7 @@ A customizable currency converter with Swedish and English interfaces. Developme
 == Description ==
 Add a currency converter with light or dark styling, your own accent colour and configurable starting currencies. Supports SEK, EUR, USD, GBP, NOK and DKK. Exchange dates are displayed and bank charges are excluded.
 
-This development preview has not completed visual browser QA.
+Desktop and mobile-emulated browser smoke checks have passed. Final service-policy and release review remain pending.
 
 = External service =
 The plugin contacts https://statsskuld.se/currency-rates only after an administrator enables the service in Settings > Statsskuld Currency. Requests originate from your WordPress server and expose its IP address to Statsskuld. No visitor amounts are transmitted. Successful rate snapshots are cached for one hour, failed requests have a one-minute retry delay, and snapshots older than seven days are rejected. The service is operated by Statsskuld.se; no service availability guarantee is provided by this preview.
