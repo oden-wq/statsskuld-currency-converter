@@ -52,3 +52,15 @@ Visual QA is still pending: the browser tool rejected the local test URL under i
 Run `node --test tests/converter.test.cjs` for calculation, invalid-input, missing-rate and multi-instance regression checks. All five tests passed on 2026-11-27. These are isolated JavaScript tests, not browser tests.
 
 Run `python3 scripts/package.py` to produce `dist/statsskuld-currency-0.1.0-preview.zip`. The package includes only the plugin, assets, WordPress readme and GPL license. This is a development preview pending visual QA and service-policy review before directory submission.
+
+## Browser verification — 2026-11-27, follow-up
+
+The earlier navigation-policy blocker is resolved. OpenClaw browser review now covers desktop and iPhone 13 emulation in WordPress Twenty Twenty-Five, with both light and dark converter instances. Text, inputs, results and rate/source information remain readable within the mobile viewport.
+
+Verified by browser input: 250 EUR → 2,797.76 SEK using the displayed snapshot; changing destination to EUR yields 250 EUR; negative input displays the Swedish validation message. The second converter stays unchanged. Browser error log contains zero entries. This is a smoke check, not an exhaustive accessibility audit or physical-device test.
+
+[Desktop screenshot](docs/images/wordpress-desktop.png) · [Mobile screenshot](docs/images/wordpress-mobile.jpg)
+
+![Currency converter in WordPress](docs/images/wordpress-desktop.png)
+
+Demonstration film, polished distribution assets and final release review remain pending.
