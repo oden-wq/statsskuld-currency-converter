@@ -20,17 +20,18 @@ add_action('admin_menu', function(){add_options_page('Statsskuld Currency','Stat
 });});
 function ssc_snapshot(){
  if(empty(get_option('ssc_options',[])['enabled']))return null;
- $cached=get_transient('ssc_rates'); if(is_array($cached))return $cached;
+ $cached=get_transient('ssc_rates_v2'); if(is_array($cached))return $cached;
  if(get_transient('ssc_retry'))return null;
  set_transient('ssc_retry',1,60);
  $r=wp_remote_get('https://statsskuld.se/currency-rates',['timeout'=>8,'redirection'=>0,'limit_response_size'=>262144,'cookies'=>[]]);
  if(is_wp_error($r)||wp_remote_retrieve_response_code($r)!==200)return null;
  $d=json_decode(wp_remote_retrieve_body($r),true);if(!is_array($d))return null;
- $codes=['SEK','EUR','USD','GBP','NOK','DKK'];$dates=array_keys($d['EUR']??[]);rsort($dates);$today=gmdate('Y-m-d');
+ $codes=['AUD','BRL','CAD','CHF','CNY','CZK','DKK','EUR','GBP','HKD','HUF','IDR','ILS','INR','ISK','JPY','KRW','MXN','MYR','NOK','NZD','PHP','PLN','RON','SGD','THB','TRY','USD','ZAR'];$dates=[];foreach($codes as $c){if(is_array($d[$c]??null))$dates=array_merge($dates,array_keys($d[$c]));}$dates=array_unique($dates);rsort($dates);$today=gmdate('Y-m-d');
  foreach($dates as $date){
  if(!preg_match('/^\d{4}-\d{2}-\d{2}$/',$date)||$date>$today||strtotime($today)-strtotime($date)>7*86400)continue;
- $rates=['SEK'=>1.0];foreach(array_slice($codes,1) as $c){$v=$d[$c][$date]??null;if(!is_numeric($v)||!is_finite((float)$v)||(float)$v<=0)continue 2;$rates[$c]=(float)$v;}
- $s=['date'=>$date,'rates'=>$rates];set_transient('ssc_rates',$s,HOUR_IN_SECONDS);return $s;
+ $rates=['SEK'=>1.0];foreach($codes as $c){$v=$d[$c][$date]??null;if(!is_numeric($v)||!is_finite((float)$v)||(float)$v<=0)continue;$rates[$c]=(float)$v;}
+ if(count($rates)<2)continue;
+ $s=['date'=>$date,'rates'=>$rates];set_transient('ssc_rates_v2',$s,HOUR_IN_SECONDS);return $s;
  }return null;
 }
 add_shortcode('statsskuld_currency',function($attributes){
