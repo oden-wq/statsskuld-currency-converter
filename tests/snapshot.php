@@ -13,8 +13,8 @@ function wp_remote_retrieve_body($r){global $feed;return json_encode($feed);}
 require __DIR__.'/../statsskuld-currency.php';
 $today=gmdate('Y-m-d');
 $feed=['JPY'=>[$today=>15.5],'AUD'=>[$today=>0.15],'USD'=>[$today=>0],'BTC'=>[$today=>1]];
-$s=ssc_snapshot();
+$s=statsskuld_currency_snapshot();
 if($s['rates']!==['SEK'=>1.0,'AUD'=>0.15,'JPY'=>15.5])throw new Exception('Scope or partial-rate validation failed');
 $feed=['EUR'=>['2000-01-01'=>0.1]];
-if(ssc_snapshot()!==null)throw new Exception('Stale feed accepted');
+if(statsskuld_currency_snapshot()!==null)throw new Exception('Stale feed accepted');
 echo "Snapshot scope, missing/invalid rates and stale-date checks passed.\n";

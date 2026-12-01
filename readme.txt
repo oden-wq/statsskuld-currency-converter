@@ -4,7 +4,7 @@ Tags: currency, converter, exchange rates
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -67,5 +67,10 @@ The plugin deletes its settings and cached rates. Shortcodes in your content are
 2. English dark-theme converter with a custom gold accent.
 
 == Changelog ==
+
+= 1.0.1 =
+* Use distinctive product prefixes to prevent conflicts with other plugins.
+* Preserve existing service consent and source-link settings during upgrades.
+
 = 1.0.0 =
 Initial release: configurable currency pairs, Swedish and English interfaces, light/dark styling, opt-in rate service, caching and browser-side calculations.
